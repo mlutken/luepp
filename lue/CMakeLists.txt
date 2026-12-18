@@ -1,6 +1,7 @@
 add_subdirectory(strings)
 add_subdirectory(concepts)
 add_subdirectory(math)
+add_subdirectory(control)
 add_subdirectory(containers)
 add_subdirectory(concurrent)
 add_subdirectory(parse)
