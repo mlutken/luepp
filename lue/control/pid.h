@@ -19,7 +19,11 @@ public:
     using seconds_type = std::chrono::duration<value_type>;
 
     pid() = default;
-    void reset   ();
+
+    void        set_gains          (value_type kp, value_type ki, value_type kd);
+    void        set_gains_standard (value_type kp, value_type ti, value_type td);
+
+    void        reset              ();
 
     value_type  compute (value_type current_value, seconds_type dt);
 
@@ -30,9 +34,9 @@ private:
     // value_type      current_error   ()  const  { return }
 
     // --- Internal Representation ---
-    value_type      k_p_{1};
-    value_type      k_i_{1};
-    value_type      k_d_{1};
+    value_type      kp_{1};
+    value_type      ki_{1};
+    value_type      kd_{1};
 
     value_type      target_{0};
 
